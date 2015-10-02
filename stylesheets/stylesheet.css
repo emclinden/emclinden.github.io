@@ -285,45 +285,45 @@ Full-Width Styles
   border-bottom-right-radius: 2px;
 }
 
+#red_button {
+  display: block;
+  position: absolute;
+  top:0;
+  right: 250px;
+  z-index: 10;
+  padding: 10px 50px 10px 10px;
+  color: #fff;
+  background: #d11141;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
 #blue_button {
   display: block;
   position: absolute;
   top:0;
-  right: 5px;
+  right: 150px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
-  background: #99ffff;
+  background: #00aedb;
   font-weight: 700;
   box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
 }
 
-#lightblue_button {
+#orange_button {
   display: block;
   position: absolute;
   top:0;
-  right: 50px;
+  right: 75px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
-  background: #0044ff;
-  font-weight: 700;
-  box-shadow: 0 0 10px rgba(0,0,0,.5);
-  border-bottom-left-radius: 2px;
-  border-bottom-right-radius: 2px;
-}
-
-#blue2_button {
-  display: block;
-  position: absolute;
-  top:0;
-  right: 100px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
-  color: #fff;
-  background: #00ffff;
+  background: #f37735;
   font-weight: 700;
   box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
@@ -354,7 +354,16 @@ Full-Width Styles
 }
 
 #my_tag {
-  margin: 15px;
+  margin: 15px 15px 0px 15px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  background: none;
+  text-shadow: #111 0px 0px 10px;
+}
+
+#my_tag2 {
+  margin: -15px 15px 5px 15px;
   color: #fff;
   font-size: 24px;
   font-weight: 700;
