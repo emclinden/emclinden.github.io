@@ -44,6 +44,11 @@ table {
   border-spacing: 0;
 }
 
+table.center {
+    margin-left:auto; 
+    margin-right:auto;
+}
+
 /*******************************************************************************
 Theme Styles
 *******************************************************************************/
@@ -233,7 +238,6 @@ hr {
 }
 
 table {
-  border: 1px solid #373737;
   margin-bottom: 20px;
   text-align: left;
  }
@@ -247,7 +251,6 @@ th {
 
 td {
   padding: 10px;
-  border: 1px solid #373737;
  }
 
 form {
@@ -265,7 +268,6 @@ Full-Width Styles
 
 .inner {
   position: relative;
-  max-width: 640px;
   padding: 20px 10px;
   margin: 0 auto;
 }
@@ -304,7 +306,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 150px;
+  right: 160px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -319,11 +321,26 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 75px;
+  right: 85px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
   background: #f37735;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
+#green_button {
+  display: block;
+  position: absolute;
+  top:0;
+  right: 370px;
+  z-index: 10;
+  padding: 10px 50px 10px 10px;
+  color: #fff;
+  background: #00b159;
   font-weight: 700;
   box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
