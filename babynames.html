@@ -169,9 +169,19 @@ div#notebook {
   <div tabindex="-1" id="notebook" class="border-box-sizing">
     <div class="container" id="notebook-container">
 
+<div class="cell border-box-sizing text_cell rendered">
+<div class="prompt input_prompt">
+</div>
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><font color='blue'>This code started from working through an example on Google's Python Class (https://developers.google.com/edu/python/).  The initial exercise is shown in the first cell below - the exercise was to parse data from html files and either print the data to screen or direct it to output files.  More specifically, each html file corresponded to a specific year and contained female and male names and their corresponding rank that year and the task was to pull the male and female names and their rank.  After completing this simple example, I created an additional task for myself, shown and explained in cells below.</font></p>
+
+</div>
+</div>
+</div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[144]:</div>
+<div class="prompt input_prompt">In&nbsp;[31]:</div>
 <div class="inner_cell">
     <div class="input_area">
 <div class=" highlight hl-ipython2"><pre><span class="o">%%</span><span class="k">writefile</span> babynames.py
@@ -223,7 +233,8 @@ def extract_names(filename):
   f = open(filename, &#39;r&#39;)
   for line in f:
     if line.find(&#39;Popularity in&#39;) != -1:
-      year = line[-10:-6]
+      ind = line.find(&#39;Popularity in&#39;)
+      year = line[ind+14:ind+18]
       result.append(year)
     elif line.find(&#39;&quot;right&quot;&#39;) != -1:
       s1 =line.replace(&#39;&lt;/td&gt;&#39;,&#39; &#39;)
@@ -263,8 +274,9 @@ def main():
   # or write it to a summary file
   for filename in args:
     res = extract_names(filename)
+  outname = &#39;summary_&#39; + res[0] + &#39;.txt&#39;
   if summary:
-    out = open(&#39;summary.txt&#39;,&#39;w&#39;)
+    out = open(outname,&#39;w&#39;)
     for val in res:
       out.write(val + &#39;\n&#39;)
     out.close
@@ -294,12 +306,22 @@ if __name__ == &#39;__main__&#39;:
 </div>
 
 </div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="prompt input_prompt">
+</div>
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><font color='blue'>The cell above contains the code to pull out names and ranks, and also writes the code to a file (babynames.py).  The cell below shows an example call of this code.</font></p>
+
+</div>
+</div>
+</div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[145]:</div>
+<div class="prompt input_prompt">In&nbsp;[32]:</div>
 <div class="inner_cell">
     <div class="input_area">
-<div class=" highlight hl-ipython2"><pre><span class="o">%</span><span class="k">run</span> babynames.py --summaryfile baby2000.html
+<div class=" highlight hl-ipython2"><pre><span class="o">%</span><span class="k">run</span> babynames.py --summaryfile baby2008.html
 </pre></div>
 
 </div>
@@ -307,119 +329,303 @@ if __name__ == &#39;__main__&#39;:
 </div>
 
 </div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="prompt input_prompt">
+</div>
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><font color='blue'>With the names and ranks now stored in summary files I created by calling babynames.py above, I wanted to actually do something with this data.  So I created the code seen in the cell below (and wrote it to file called getname_n.py).  If you supply this code with a name or a series of names, it will find the rank of those names in whatever summary files you tell it to look through.  Finally, it will plot the rank as function of the year for each name you supplied.</font></p>
+
+</div>
+</div>
+</div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[3]:</div>
+<div class="prompt input_prompt">In&nbsp;[203]:</div>
 <div class="inner_cell">
     <div class="input_area">
-<div class=" highlight hl-ipython2"><pre><span class="kn">import</span> <span class="nn">matplotlib</span> <span class="kn">as</span> <span class="nn">plot</span>
+<div class=" highlight hl-ipython2"><pre><span class="o">%%</span><span class="k">writefile</span> getname_n.py
+
+#new version - supply the number of names you want data about,
+#then the names, and the files to look in
+#and a plot will be created tracking those names across the years
+import sys
+import matplotlib
+import numpy as np
+import matplotlib.pyplot as plt
+from pylab import imshow, show, get_cmap
+cmap=get_cmap(&quot;hsv&quot;)
+
+def get_namen(filename,name):
+    f = open(filename, &#39;r&#39;)
+    year =f.readline()
+    y = year.strip()
+    for line in f:
+      if line.find(name) != -1:
+        s = line.strip()
+        sep = s.split(&#39; &#39;) # separate name and rank
+        # following if statement needed for cases like &#39;jacoby&#39;,
+        # where &#39;jacob&#39; is found within a longer name.
+        if len(sep[0]) == len(name):
+            rank = sep[1]        
+    return y,rank
+
+def main():
+    dict = {}
+    iter = 0
+    num = int(sys.argv[1]) #how many names are you looking at?
+    plt.ylabel(&#39;Rank&#39;)
+    plt.xlabel(&#39;Year&#39;)
+    for i in sys.argv[2:2+num]: #for each name
+      for n in sys.argv[2+num:]: #go through the files provided
+        result = get_namen(n,i)
+        dict[result[0]] = result[1] 
+        d=sorted(dict.items()) #sort in ascending year order
+        xs = [x[0] for x in d]
+        ys = [x[1] for x in d]
+      mark = &#39;s&#39; if iter%2 else &#39;D&#39; #alternate diamond and square markers
+      plt.scatter(xs, ys, marker=mark,s=45,edgecolors=&#39;none&#39;,color=cmap(iter*35),label=i)
+      iter = iter +1
+    ax = plt.gca()
+    ax.set_ylim(25,0)
+    plt.legend(loc=3)
+    plt.show()
+if __name__ == &#39;__main__&#39;:
+  main()        
 </pre></div>
 
 </div>
 </div>
 </div>
 
+<div class="output_wrapper">
+<div class="output">
+
+
+<div class="output_area"><div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Overwriting getname_n.py
+</pre>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+<div class="cell border-box-sizing text_cell rendered">
+<div class="prompt input_prompt">
+</div>
+<div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<p><font color='blue'>The cell below shows a call to getname_n.py, where I wanted the rank for three names -  Elizabeth, Emily, and Christopher across all the summary files I created above with babynames.py.</font></p>
+
+</div>
+</div>
 </div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
+<div class="prompt input_prompt">In&nbsp;[205]:</div>
 <div class="inner_cell">
     <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
+<div class=" highlight hl-ipython2"><pre><span class="o">%</span><span class="k">run</span> getname_n.py 3 &#39;Elizabeth&#39; &#39;Emily&#39; &#39;Christopher&#39; summary_1990.txt summary_1992.txt summary_1994.txt summary_1996.txt summary_1998.txt summary_2000.txt summary_2002.txt summary_2004.txt summary_2006.txt summary_2008.txt
 </pre></div>
 
 </div>
 </div>
 </div>
 
+<div class="output_wrapper">
+<div class="output">
+
+
+<div class="output_area"><div class="prompt"></div>
+
+
+<div class="output_png output_subarea ">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYcAAAEPCAYAAACp/QjLAAAABHNCSVQICAgIfAhkiAAAAAlwSFlz
+AAALEgAACxIB0t1+/AAAIABJREFUeJzt3Xl8VPW9//HXJwEigbCVVbaA9EJbVKgIKoIpV69Yi2BV
+BARRH2rbi1pX9KpU2osLUtSr1uWnFFCqqKUqBkEUyJWrVlyKLK6AyBJlEQUCRCB8f3+cmWGSmQlZ
+5syW9/PxmAczZ5nvZ84c5p3vWc05h4iISLisZBcgIiKpR+EgIiIRFA4iIhJB4SAiIhEUDiIiEkHh
+ICIiEZISDmY22Mw+NbMvzOzmZNQgIiKxWaLPczCzbOAz4HRgM/AeMNI590lCCxERkZiS0XPoC6xx
+zq13zh0AZgNDk1CHiIjEkIxwaA9sDHu9KTBMRERSRDLCQdfrEBFJcfWS0OZmoGPY6454vYcQM1OA
+iIjUgHPO4vE+yeg5vA/82MzyzawBcCEwt+JEzjk9nOOOO+5Ieg2p8tCy0LLQsqj8EU8J7zk45w6a
+2VXAa0A2MM3pSCURkZSSjM1KOOfmA/OT0baIiByZzpBOcQUFBckuIWVoWRymZXGYloU/En4SXFWY
+mUvFuiRNLK9kf1yvOK9Xda2teLeTyLYSufySxMxwabxDWkREUpzCQUREIigcREQkgsJBREQiKBxE
+RCSCwkFERCLoUFYBwOEo4VvyaOl7W6WUkEU2DWjoe1sidYkOZZW4cjhmMY5J9GNHuaupx18pJdzP
+WTzEUPazz9e2RKTmFA51XDAYlvAo21jHZAp8C4hgMHzB/7Ga1xUQIilM4VCHhQdDkF8BER4MQQoI
+kdSlcKijogVDULwDIlowBCkgRFKTwqGO+oh5UYMhaBvr+BvXxKWtV5kcNRiCVvM6r/M/cWlLROJD
+4VBH9eJXnMMfYo7vwHFcypNxaescJtCLITHHn8hwzuKmuLQlIvGhcKjDhvHHqAHRgeMYz2Ia86O4
+tFOPBvwnf48aECcynN/wDFlkx6UtEYkPhUMdVzEg4h0MQdECQsEgkrp0EpwA8BJ38CEv+RIM4Q6y
+n0c4n/o0VDCIxFk8T4JTOEjID+wlh1zf2znIfrLIVjCIxJnCQdJTIu8uJpJMSbrrnC6fISIivlI4
+iIhIBIWDiIhEUDiIiEgEhYOIiERQOIiISAQdyioZbTMf05Z/I5t6yS5FxHc6lFWkCtbwDndxMo8x
+gjIOJrsckbSicJCMtIZ3uJ/B7GMXHzBHASFSTQoHyTjhwRCkgBCpHoWDZJRowRCkgBCpOoWDZJRX
+uTtqMAQt52XW8s8EViSSnhQOklF+w2y6c1rUcdnU40qe4d84NcFViaQfhYNklBxyuZZXIwIiGAwn
+ckGSKhNJLwoHyTgVA0LBIFJ9CgfJSMGA+CmnJywYPqXI9zYADlHG5yxNSFtSdyXtDGkzWw/sAsqA
+A865vmHjdIa0pJX53MsL3MyZ3MCF/Nm3dg5RxuOM4gPmcAWz6McI39qS9BPPM6STeU0BBxQ453Yk
+sQaRWgsGA8BrTAXwJSCCwfAezwPwBKMBFBDii2RvVopLwokkS3gwBL3GVJ7jxri2UzEYgsOeYDTv
+MjuubYlAcsPBAW+Y2ftmdkUS6xCpkWjBEBTPgIgWDOHjFBDih2RuVurvnPvazFoBr5vZp8650F62
+iRMnhiYsKCigoKAg8RWKxPADe/k/plc6zTKe4yxupgmtatXWFtawitdijj9EGf/L4/TlQkyd8Tql
+qKiIoqIiX947JS7ZbWZ3ACXOuamB19ohLSlvJ99wL7/gaz6NGNecDtxMEa05Ji5treVd7uNM9rEz
+YtyPOZXrmM9RNI5LW5K+0v6S3WaWa2Z5geeNgP8AViajFpGaakpbxrOEdvQoNzzewQBwDP24ntdo
+SNNywxUM4pdk7XNoAyw1s+XAu0Chc25hkmoRqbGKAeFHMARVDAgFg/gpJTYrVaTNSpJudvINTzCG
+i3nMl2AIt5Z3eYX/5rfMVjBIOfHcrKRwEBHJEGm/z0FERFKbwkFERCIoHEREJILCQUREIigcREQk
+gsJBREQiKBxERCSCwkFE6py3eZp97E52GSlN4SAidcqrTOZJLg5cyFABEYvOkK7rlldyMmUvfQeS
+WV5lMn/nltDrYzg5cL2qvCRWFT86Q1pEpJoqBgPAWt5RDyIGhYOIZLxowRCkgIhO4SAiGc3h2MSK
+Sqf5jk3s4dsEVZQeFA4iktEM43Ke4iRGRR3fgo6MZwktyU9sYSlO4SAiGS+L7KgBEQwGv+/BkY50
+tJKI1BmHKONJLuafPJORwaCb/YhIQmxkBd/wGSdyQbJLiZtDlPE8NzGIcRkVDKBwEJEE2MgKpjCI
+vXzPFcyiHyOSXZIcQTzDoV483kREMkswGEoCR/A8wWgABUQdoh3SIlJOxWAAb1PME4zmXWYnsTJJ
+JIWDiIREC4YgBUTdonAQkZADlFLGwZjjHYfYz94EViTJonAQkZCu9OUGFtKQphHjDOMSnmQAlyWh
+Mkk0hYOIlBMtIBQMdY/CQUQihAeEgqFuUjiksh074JZb4MAB/9tauRLuu8//dgBeeAHmzUtMW1Jj
+wYC4jOkKhhrat7uY54v6cqD0+2SXUm06zyFV7dgB//7vsHw5fPEFzJ4N9ev709bKlTBoEGzfDnv3
+wu23+9MOeMEwahRkZcE//gFnn+1fW1JrXelLV/omu4y0tG93Mfet787aghI2vt+Na3quof5RzZJd
+VpWp55CKwoMBvB/RESP86UGEBwPAhAkwaVL824HDwXDwIOzfD7/+tXoQkpFCwXBsCQCr+3zLg6u6
+pVUPQuGQaioGQ5AfAVExGIL8CIjwYAhSQEgGqhgMQekWEAqHVPLdd9GDISgYEAdjH4deZbGCIWjC
+BLjzztq3A/D3v0cGQ5ACQjJIrGAICgXED7sSXFn1KRxSSU4ONG9e+TQtW0J2du3bysuDRo1ijzeD
+1q1r3w5AixbQoEHs8Tk53jQiaa5+ThMa7cutdJq8HxqTXe+oBFVUcwqHVJKbC4WF8ItfRB9/5ZXw
+2GPeD3dt5edDURF07hw5zgwefxyuuKL27YDXQ3nlFe/zVZSXB6+9BiefHJ+2RJKoXoPGXNVrLcct
+i/6H1Ulvdebykz4nK7uSP5ZShMIh1cQKiHgGQ1C0gIh3MARFCwgFg2SgWAGRTsEAup9D6tq7F371
+K1iyxJ9gCLd+PRQUwIYN/gRDuMWLYcgQb9OYgkEy2MH9JTy8/BhW9N2asGCI5/0cfO05mNlfzWyL
+ma0MG9bCzF43s8/NbKGZpc+Bv4kU7EE88IC/wQCHexBPP+1vMIDXgygsTEwwOAc33QQffuhvOwC7
+d8Pll8O2bf63tWYNjBsXnwMTUsiCol+x4r0/JruMuAn2IEYUDU2rHkOQrz0HMxsAlABPOeeODQy7
+F9junLvXzG4Gmjvnbqkwn3oOUjvOwe9+5/WEmjeHN96An//cn7Z274azzoK33oKePb3eUatW/rS1
+Zo3Xy9u8Gc47zzs5sl76n8v6atFZ/L1gAfVK4aqVEznuxDuSXVJaSpueg3NuKfBdhcHnADMDz2cC
+w/ysQeqg8GAA7xDh00/3pwcRHgwAq1Z5vSM/ehDhwQAwZ078Dm1OomAwABw8Ch4+dmJG9SDSVTJ2
+SLdxzm0JPN8CtElCDZKpKgZDkB8BUTEYgvwIiIrBEJTmAREeDEEKiNSQ1KOVAtuOtP1I4mfcuMhg
+CAoGxIoVtW9n377owRAUDIjvKnacayB4wEDFYAgKBkSabYpdUDQkIhiCggGx6oO7E1yVBCVjY+UW
+M2vrnPvGzNoBW6NNNHHixNDzgoICCgoKElOdpLd+/bxwOHQo+vjOnaFDh9q307Ah9O4dOxzA2//Q
+pEnt22rVCrp1ix0OACed5O9BCz7o1GQgDfYWsj/GOWNNvs2mdSsdzVaZoqIiioqKfHlv3w9lNbN8
+4JUKO6S/dc5NNrNbgGbaIS1xNXMmXHZZZED06gWLFsX3bOyrr4aHH44cPmIEzJoVn7PZAfbs8a5g
++7//GzluyhS48cb4tJNgH384hQd7jI8IiBabsxlf9gatOxUkpa50Fc8d0n4frfQscBrQEm//wh+A
+l4HngU7AemC4c+77CvMpHKR2KgaEH8EQVDEg4h0MQdECIo2DIahiQCgYai5twqGmFA4SF8GAOO44
+/4IhKBgQfgVDUHhAZEAwBAUDovF3CobaUDiIVNVLL8HAgYm5sN/MmTB6tH/BELRnj3cpkhEj/G0H
+4PnnvSO87rnH96Y+Xf4ALVr08j8YSku9PxrGj/d6lBlE4SAi/nv+ebjoIu8w2Rtv9Hoq6a60FIYN
+887Qb9HC61FmUECkzUlwIpKmwoMB4M9/9i5Fks7CgwFi31hLAIWDiFRUMRiC0jkgKgZDkAIiJm1W
+EpHDCgvh3HMrP+N6wgT4058SV1NtOeftxJ8/P/Y0LVrA229D9+6Jq8sH2qwkIv7o08c74S6WJk3g
+l79MXD3xYAYXXABZlfzcnXyyd3ViCVE4iMhhbdt69xDp0SNyXJMm3maZk05KfF21deml8OST0QPi
+7LO9S5Dk5CS+rhSmcBCR8qIFRDoHQ1C0gFAwxHTEcDCzs6IM+60/5YhISggPiEwIhqDwgFAwVOqI
+O6TN7G1ggnNuUeD1eGCQc26wb0Vph7RIavjmG9i4EU48MdmVxNfChXDaaRkXDAk9Cc7MWgKFwE3A
+YKAHMNI5tz8eBcRos26Hw/JKvttedXi5iEil4hkOR7xkt3Nuu5mdAywC3gfOr9u/3CIimS9mOJhZ
+CeVvxNMA6AKcH/jLPg4XqhcRkVQUMxycc40TWYiIiKSOKt0JzszaA53Dp3fOvelXUSIiklxHDAcz
+mwxcCHwMlIWNUjiIiGSoqvQczgW6O+d+8LsYERFJDVUJh7V4O6MVDomiw1VFJMmqEg77gOVmtojD
+AeGcc9f4V5aIiCRTVcJhbuARTn/aiohkMN3PQUQkQyT0DGkz+zfgLuCnQMPAYOec6xqPAkREJPVU
+5ZLd04HHgINAATAT+JuPNYmISJJVJRwaOufewNsE9ZVzbiJwtr9liYhIMlVlh3SpmWUDa8zsKqAY
+aORvWSIikkxVuWR3X+AToBnw30AT4F7n3D99K0o7pEVEqi2h93OI0rgBw51zz8WjgBhtKBxERKop
+nuEQc5+DmTU2sxvM7BEz+08zyzKzc4HVwEXxaFxERFJTzJ6Dmf0D2AW8A/wH0BEoBa5xzi33tSj1
+HEREqi0hm5XMbIVz7rjA82zga6Czc25fPBqutCiFg4hItSVksxJhl+d2zpUBmxMRDCIiknyV9RzK
+gL1hgxriXYQPvDOkfbtNqHoOIiLVl5DLZzjnsuPRgIiIpJ+qnCEtIiJ1jMJBREQiKBxERCSCr+Fg
+Zn81sy1mtjJs2EQz22Rm/wo8BvtZg4iIVJ/fPYfpQMUffwfc55zrHXgs8LkGERGpJl/DwTm3FPgu
+yqi4HGolIiL+SNY+h6vN7CMzm2ZmzZJUg4iIxJCMcHgU6AL0wrskx9Qk1CAiIpWoys1+4so5tzX4
+3MyeBF6JNt3EiRNDzwsKCigoKPC7NBGRtFJUVERRUZEv713t+zlUuwGzfOAV59yxgdftnHNfB55f
+B5zonBtVYR5dPkNEpJoScvmMeDCzZ4HTgJZmthG4Aygws154Ry19CfzGzxpERKT6fO851IR6DiIi
+1ZeoS3aLiEgdpXAQEZEICgcREYmgcBARkQgKBxERiaBwEBGRCAoHERGJoHAQEZEICgcREYmgcBAR
+kQgKBxERiaBwEBGRCAoHERGJoHAQEZEICgcREYmgcBARkQgKBxERiaBwEBGRCL7eQzrezOJy9ztJ
+Mt0CViT1pVU4gH5Y0p0CXiQ9aLOSiIhEUDiIiEgEhYOIiERQOIiISIS6FQ5Ll8LFF8PBgwlrcsaM
+GQwYMCD0Oi8vj/Xr19fqPfPz81m0aFEtK/OsX7+erKwsDh06FJf3E5HMkFnhcNttsHBh9HFLl8JZ
+Z8HTT8OIEbEDYt26GjWdn59Pbm4ueXl5ocfVV18dcXTO7t27yc/Pr1EbQWZW46N+8vPzWbx4ca3a
+F5HMlznhMH483HUXDB0aGRDBYNizx3s9Z070gFi8GI49FiZMqHbzZkZhYSG7d+8OPR566KGUO/TW
+zFKuJhFJPZkRDuPHw5Qp3vPS0vIBUTEYgioGxOLFMGQI7N0LkybVKCCqIisri3Xr1lFcXFyul5Gb
+m0tWlvd1rF27lkGDBtGyZUtatWrF6NGj2blzZ7n3WbZsGT/72c9o0aIFl112GT/88ENoXGFhIb16
+9aJ58+b079+flStXAjBmzBg2bNjAkCFDyMvL489//nNonlmzZtG5c2datWrFXXfd5ctnF5E04pxL
+uYdXVqSow2+6yTmIfBx1lHMPP+xco0bRxwcfI0c6t2iRc7m5keNuvz1qHdHk5+e7N954I2L49OnT
+3amnnhp6bWZu7dq1EdNddNFFbtSoUc4559asWePeeOMNt3//frdt2zY3cOBAd+2114am7dy5szv2
+2GPdpk2b3I4dO1z//v3d7YFaP/zwQ9e6dWu3bNkyd+jQITdz5kyXn5/v9u/fH6pz0aJFoff68ssv
+nZm5K6+80pWWlrqPPvrI5eTkuE8++aTKn706Yn23IlJ7gf9f8fkdjtcbxfNR5XC49dbKf/hzcpw7
+/vjY4+vXd+6Pf4weDNUMiM6dO7vGjRu7Zs2ahR5PPPGEmzFjxhHD4Z577nF9+vRxpaWlUd/7xRdf
+dL179w69zs/Pd48//njo9auvvuqOOeYY55xzv/3tb92ECRPKzd+9e3f35ptvhuaNFg6bN28ODevb
+t6+bPXt2lT53dSkcRPwTz3BI781KAwfCUUfFHp+f720+Ou20yHH168Ps2d74vXtjv8eUKfDZZ0cs
+xcx4+eWX+e6770KPyy+/PBh2Mc2fP58HH3yQl156iZycHAC2bNnCiBEj6NChA02bNmXMmDF8++23
+5ebr2LFj6HmnTp0oLi4G4KuvvmLq1Kk0b9489Ni0aVNofCxt27YNPc/NzWVPxc1wIlKnpHc4nHkm
+vPRS9IDo3h2WLIFjjoFXXy0fEPXrw/PPw69/DfPmQbdu0d8/J8cLj+7dfSn/s88+45JLLuGFF16g
+ffv2oeG33nor2dnZrFq1ip07d/L0009HHGq6YcOGcs+D83fq1InbbrutXEiVlJRw4YUXArq2kYhU
+TXqHA0QPiGAwtGvnvc7NPRwQwWAYNswb16GDN23FgAgGw9lnV7mUI/USwu3atYuhQ4dy5513csop
+p5QbV1JSQqNGjWjSpAmbN29mSnBne1g7f/nLX9i8eTM7duzgzjvvDP34X3HFFTz22GMsW7YM5xx7
+9uxh3rx5lJSUANCmTRvWrl0b188iIhkoXtun4vmgOjukgxYs8HZCd+/uXHFx9Gn27HFuyZLo4zZu
+dK5bt8P7KgoLY7cVRX5+vmvYsKFr3Lhx6HHuuee6GTNmuAEDBoSmy8rKcmvXrnVLlixxZlZu+ry8
+POecc6tXr3YnnHCCa9y4sevdu7ebOnWq69ixY7m27rnnHvfTn/7UNWvWzF1yySVu3759YYtigTvx
+xBNds2bNXLt27dzw4cPd7t27nXPOvfzyy65Tp06uWbNmburUqe7LL790WVlZrqysLDR/QUGBmzZt
+WrU+f1VV+h2KSK0Qx30O5lLwL0Qzc9HqOuIx+kuWQI8eh3sM1bVpEwweDJMnV6vHIFWn8yxE/BP4
+/xWXbceZFQ7xUFYG2dn+tlGHKRxE/BPPcPBtn4OZdTSzJWa22sxWmdk1geEtzOx1M/vczBaaWTO/
+aqgRBYOIiH89BzNrC7R1zi03s8bAB8Aw4FJgu3PuXjO7GWjunLulwrzJ6zmIr/QdivgnLXoOzrlv
+nHPLA89LgE+A9sA5wMzAZDPxAkNERFJIQg5lNbN8oDfwLtDGObclMGoL0CYRNYiISNXV87uBwCal
+OcDvnXO7w0/Ccs67nES0+SZOnBh6XlBQQEFBgb+FioikmaKiIoqKinx5b1+PVjKz+kAhMN8590Bg
+2KdAgXPuGzNrByxxzvWoMJ/2OWQofYci/kmLfQ7mdRGmAR8HgyFgLjA28Hws8JJfNYiISM34uc+h
+PzAa+IWZ/SvwGAzcA5xhZp8DgwKvJeB3v/sdkyZNArwuY/gF9kREEsW3fQ7Ouf8jdvic7le7US2v
+pJfVKz6bOPLz89m6dSvZYedJXHrppTz44IPVep9HH300LvWIiNSG7zukfZeAH/6qCN4mdNCgQQlr
+U0TEL+l/VdZ4WG6xH7U0Y8YM+vfvz/XXX0/z5s3p1q0bb7/9NtOnT6dTp060adOGp556KjT9JZdc
+woQotyidMmUK559/frlh11xzDddee22taxQRqUjhEEexjsJZtmwZxx9/PDt27GDkyJEMHz6cDz/8
+kLVr1zJr1iyuuuoq9gZuOGRmUe+5MHr0aBYsWBC6l/TBgwd57rnnGDt2bMS0IiK1pXCIE+ccw4YN
+K3cHtieffBKALl26MHbsWMyM4cOHU1xczB/+8Afq16/PGWecQYMGDVizZk2596qoXbt2DBgwgBde
+eAGABQsW0KpVK3r37p2YDygidYrCIU5i3SYUvBvsBDVs2BCAVq1alRsWvBlPZcaOHcusWbMAmDVr
+FmPGjInnRxARCVE4pKBYt/IcOnQoK1asYNWqVcybN4+LLroowZWJSF2R/kcrVUWCjlqKx5m/wbsw
+RdOwYUPOO+88Ro0aRb9+/ejQoUOt2xMRiSb9wyGBh6seyZAhQ8qd53DGGWcwdOjQiJ5ArJ5BcFz4
++IrTjh07lmnTpjF9+vQ4VS0iEkl3gkszGzdupEePHmzZsoXGjRsnu5xq03co4p+0uLaSxN+hQ4eY
+OnUqI0eOTMtgEJH0kf6bleqIPXv20KZNG7p06cKCBQuSXY6IZDhtVpKE0nco4h9tVhIREV8pHERE
+JILCQUREIigcREQkgsJBREQi1Klw+JylPMHFlHEw4W1PnDix2hfK69mzJ2+++aZPFUVXkzpFJPNk
+VDjM4TZWsTDquM9Zyv2cxTs8zWOMiBkQW1lXqxqeeeYZ+vTpQ15eHkcffTS//OUveeuttyq9ZEYs
+q1atYuDAgZVOs379erKysjh06FBNSy6nJnWKSObJmHB4nvHM4y4eYmhEQASD4Qf2APABc6IGxCcs
+5g8cyz+IvBNbVdx3331cd9113H777WzdupWNGzcybtw45s6dW633OXiw+j2beJ07EM9zEMrKyuL2
+XiKSWBkRDs8zngVMAeAApeUComIwBFUMiE9YzP8whP3spZBJ1Q6InTt3cscdd/DII48wbNgwGjZs
+SHZ2NmeffTaTJ08GYP/+/YwdO5YmTZrQs2dPPvjgg9D8+fn53HvvvRx33HHk5eVRVlZGfn4+ixcv
+Bry7yfXp04emTZvStm1bbrzxRoBQz6JZs2bk5eXx7rvv4pxj0qRJ5Ofn06ZNG8aOHcuuXbuAwz2N
+J554gvbt23P00UczderUUB1mVmmdxcXFnHfeebRu3ZquXbvy0EMPhcZNnDiR888/nzFjxtC0aVNm
+zpxZrWUoIqkj7cMhPBiCggGxiL9EDYagD5jDk1xcLhiCqhsQ77zzDqWlpZx77rlRxzvnmDt3LiNH
+jmTnzp2cc845XHXVVeWmmT17NvPnz+f7778nOzu73Cae3//+91x33XXs3LmTdevWccEFFwCwdOlS
+wAun3bt3069fP6ZPn87MmTMpKipi3bp1lJSURLRVVFTEmjVrWLhwIZMnT2bRokVHrPPQoUMMGTKE
+3r17U1xczKJFi3jggQdYuPBwT23u3LlccMEF7Ny5k1GjRlV5+YlIaknrcJjDbRHBEHSAUp7jBlrT
+Leb82dSnHT0igiGoOgHx7bff0rJlS7KyYi/SAQMGMHjwYMyM0aNH89FHH4XGmRnXXHMN7du3Jycn
+J2LeBg0a8MUXX7B9+3Zyc3Pp168fEH0z0N/+9jduuOEG8vPzadSoEXfffTezZ88ut1/ijjvuoGHD
+hvTs2ZNLL72UZ5999oh1vvfee2zfvp3bb7+devXq0aVLFy6//HJmz54dmveUU07hnHPOAeCoo46q
+0rITkdST1uHQnYHUJ/YPUEvyGcccunNaxLhs6vNbZvM+c6IGQ9ACpvA1nx2xlh/96Eds37690h3D
+4bcLzc3NpbS0tNz0HTt2jDnvtGnT+Pzzz/nJT35C3759mTdvXsxpv/76azp37hx63alTJw4ePMiW
+LVuittWpUyeKi4uPWOdXX31FcXFxuftk33333WzdujU0vW5AJJIZ0jocenImV/NS1IBoS3fGs4TW
+HMO1vFouILKpz+94nhP4NdcyL2bvoh45jGMO7eh+xFpOPvlkcnJyePHFF6OOr8pRQJVN061bN555
+5hm2bdvGzTffzPnnn8++ffuiznP00Uezfv360OsNGzZQr169cj/6GzZsKPe8ffv2R6yvY8eOdOnS
+pdx9snft2kVhYWGofh3tJJIZ0jocIHpABIOhGe0AyCE3FBDBYPg5wwBoQYdAiJQPiGAwHM/ZVaqj
+adOm/OlPf2LcuHG8/PLL7N27lwMHDjB//nxuvvnmWn/OWbNmsW3btlBbZkZWVhatWrUiKyuLtWvX
+hqYdOXIk999/P+vXr6ekpIRbb72VESNGlNvkNWnSJPbt28fq1auZMWMGF1544RFr6Nu3L3l5edx7
+773s27ePsrIyVq1axfvvvw/E90gnEUmutA8HKB8QFYMhKBgQN7AwFAxBFQOiusEQdP3113Pfffcx
+adIkWrduTadOnXjkkUdCO6mrc7vQil577TV69uxJXl4e1113HbNnzyYnJ4fc3Fxuu+02+vfvT/Pm
+zVm2bBmXXXYZY8aMYeDAgXTt2pXc3NxyRxUBnHbaaXTr1o3TTz+dm266idNPPz1UU6w6s7OzKSws
+ZPny5XTt2pVWrVpx5ZVXho6EUs9BJHNk1P0cPmEJ7egREQxVtYNN3M9gzmdytYMhXaxfv56uXbty
+8ODBSncoHv9bAAAG90lEQVSe+0X3cxDxTzzv55BR4RAPhygji2xf20gmhYNI5tLNfnyUycEQpE0/
+InIk6jlIQuk7FPGPeg4iIuIrhYOIiERQOIiISIR6yS6gurQzVUTEf76Fg5l1BJ4CWgMO+H/OuQfN
+bCJwObAtMOl/OecWVOU9tSNTRCQx/NysdAC4zjn3M+AkYJyZ/QQvKO5zzvUOPKoUDHVVUVFRsktI
+GVoWh2lZHKZl4Q/fwsE5941zbnngeQnwCRC8upu2DVWRVvzDtCwO07I4TMvCHwnZIW1m+UBv4J+B
+QVeb2UdmNs3MmiWiBhERqTrfw8HMGgN/B34f6EE8CnQBegFfA1MrmV1ERJLA1zOkzaw+UAjMd849
+EGV8PvCKc+7YCsO151lEpAbidYa0n0crGTAN+Dg8GMysnXPu68DLc4GVFeeN14cTEZGa8a3nYGan
+Am8CK/COUAK4FRiJt0nJAV8Cv3HObYn6JiIikhQpeeE9ERFJroRdPsPM/mpmW8xsZdiw483sHTNb
+YWZzzSwvMPwoM3s2MPxjM7slbJ4iM/vUzP4VeLRM1GeIl2ouiwZmNj0wfLmZnRY2zwlmttLMvjCz
+/0nGZ6mtOC6LtF4vzKyjmS0xs9VmtsrMrgkMb2Fmr5vZ52a2MPzoPjP7r8B3/6mZ/UfY8LReL+K8
+LOrUehEYvsTMdpvZQxXeq3rrhXMuIQ9gAN7hrCvDhr0HDAg8vxT4U+D5JcCzgecN8TY/dQq8XgL8
+PFF1p8CyGAdMCzxvBbwfNs8yoG/g+avA4GR/tiQui7ReL4C2QK/A88bAZ8BPgHuB8YHhNwP3BJ7/
+FFgO1AfygTUc3hKQ1utFnJdFXVsvcoH+wG+Ahyq8V7XWi4T1HJxzS4HvKgz+cWA4wBvAeYHnXwON
+zCwbaATsB3aFzZfWO6yruSx+greC45zbBnxvZieaWTsgzzm3LDDdU1Dh5thpIA7Lok/YfGm7XrjY
+J42eA8wMTDaTw9/xULw/oA4459bj/SD2y4T1Il7LIuwt68x64Zzb65x7C/gh/H1qsl4k+6qsq81s
+aOD5BUBHAOfca3hh8DWwHpjinPs+bL6ZgS7i7Yks1mdRlwXwEXCOmWWbWRfgBKAD3gqyKWz+zRw+
+Az3dVWdZdAybLyPWCzt80ui7QBt3+ICNLUCbwPOjKf/9b8L7/isOT+v1ohbL4uiw13VpvQiquDO5
+2r8XyQ6Hy4D/NLP38bpM+wHMbDTe5qR2eCfM3Rj4MQC4yDnXE29zxAAzG5P4sn0RdVkAf8X7Ut8H
+7gfeBsqI/PIzSXWXBWTIemHeSaNz8E4a3R0+znnbAzL5ey8nTstC60UNJTUcnHOfOefOdM71AWbj
+dQcBTgFedM6VBTYfvAX0CcxTHPi3BHgG6Jv4yuMvyrJYGxhe5py73nkXKRwGNAM+B4rxehBBHfD+
+Gkh7NVgWGbFemHfS6BzgaefcS4HBW8ysbWB8O2BrYPhmyveaOuAF52YyYL2Iw7LYDHVyvYil2utF
+UsPBzFoF/s0CbgceC4z6FBgUGNcI76qunwQ2J7QMDK8PDCHKSXTpKMqyeDTwumFgGWBmZwAHnHOf
+Ou9Ewl1m1s/MDBgDvBT93dNLdZdFJqwXge8w4qRRYC4wNvB8LIe/47nACPOO4OoC/BhY5pz7hjRf
+L+K1LOroehGaNfxFjX4vErjX/Vm8v3b3AxvxNh1cg7f3/TPgrrBpc4BZeF/kauCGwPBGeJsUPgJW
+4W1asER9hiQti3y8sPwYWAh0DBt3QmAZrQEeTPbnStayyIT1AjgVOIR31M2/Ao/BQAu8nfKfBz5z
+s7B5bg18958CZ2bKehGvZVGH14v1wLfA7sD/qR41WS90EpyIiERI9g5pERFJQQoHERGJoHAQEZEI
+CgcREYmgcBARkQgKBxERiaBwEME72cjMlprZ4LBhF5jZ/GTWJZIsOs9BJMDMfga8gHdxs/rAh3gn
+VH1Zg/eq55w7GOcSRRJG4SASxswmA3vxzq4tAToDPfHCYqJzbm7g6phPBaYBuMo5946ZFQD/DezA
+Oyu1e2KrF4kfhYNIGDPLxesx7AcKgdXOub8F7rT1Ll6vwgGHnHM/mNmPgWeccycGwqEQ+Jlz7qvk
+fAKR+KiX7AJEUolzbq+ZPYfXaxgODDGzGwOjc/Cu/vkN8LCZHY93yfAfh73FMgWDZAKFg0ikQ4GH
+Ab92zn0RPtLMJgJfO+fGBO5WWBo2ek/CqhTxkY5WEontNbwrxAJgZr0DT5vg9R4ALgayE1yXiO8U
+DiLRObydy/XNbIWZrQL+GBj3CDDWzJYD3fE2QYXPJ5L2tENaREQiqOcgIiIRFA4iIhJB4SAiIhEU
+DiIiEkHhICIiERQOIiISQeEgIiIRFA4iIhLh/wMey5UqwRpGiQAAAABJRU5ErkJggg==
+"
+>
 </div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
 
 </div>
-</div>
-</div>
 
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
-
-</div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
-
-</div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
-
-</div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
-
-</div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
-
-</div>
-</div>
-</div>
-
-</div>
-<div class="cell border-box-sizing code_cell rendered">
-<div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
-<div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython2"><pre> 
-</pre></div>
-
-</div>
 </div>
 </div>
 
