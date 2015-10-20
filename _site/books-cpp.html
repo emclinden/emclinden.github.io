@@ -1,0 +1,158 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8">
+<title>C++ code colored by C++2HTML</title>
+<meta name="generator" content="C++2HTML by Jasper Bedaux">
+<!-- To generate your own colored code visit http://www.bedaux.net/cpp2html/ -->
+<style type="text/css">
+.comment { color: #999999; font-style: italic; }
+.pre { color: #000099; }
+.string { color: #009900; }
+.char { color: #009900; }
+.float { color: #996600; }
+.int { color: #999900; }
+.bool { color: #000000; font-weight: bold; }
+.type { color: #FF6633; }
+.flow { color: #FF0000; }
+.keyword { color: #990000; }
+.operator { color: #663300; font-weight: bold; }
+.operator { color: #663300; font-weight: bold; }
+</style>
+</head>
+<body>
+<pre><span class="comment">//books.cpp 
+//Given input from user, predict the number and total cost of books to buy
+//continue predicting as long as user wants to
+//finally present the predicted total for all the books that the user supplied
+</span><span class="pre">
+#include &lt;iostream&gt;
+</span><span class="keyword">using namespace</span> std<span class="operator">;</span><span class="type">
+void</span> gather<span class="operator">();</span><span class="type">
+void</span> printout<span class="operator">();</span><span class="keyword">
+
+struct</span> globals<span class="operator">
+{</span>
+  std<span class="operator">::</span>string book<span class="operator">;</span><span class="type">
+  float</span> price<span class="operator">;</span><span class="type">
+  int</span> enrollment<span class="operator">;</span><span class="type">
+  bool</span> req<span class="operator">;</span><span class="type">
+  bool</span> used<span class="operator">;</span><span class="type">
+  int</span> hand<span class="operator">;</span><span class="type">
+  float</span> finaltot<span class="operator">;
+}</span> g<span class="operator">;</span><span class="type">
+
+
+int</span><span class="keyword"> main</span><span class="operator">() {</span>
+  g<span class="operator">.</span>finaltot<span class="operator"> =</span><span class="int"> 0</span><span class="operator">;</span><span class="type">
+  bool</span> cont<span class="operator"> =</span><span class="bool"> true</span><span class="operator">;</span><span class="comment"> //decide whether to continue getting user input or break
+</span><span class="flow">
+  while</span><span class="operator"> (</span>cont<span class="operator"> ==</span><span class="bool"> true</span><span class="operator">) {</span>
+    gather<span class="operator">();</span><span class="comment">  //get user input
+</span>    printout<span class="operator">();</span><span class="comment">  //print user input and final results to screen
+</span>    cout<span class="operator">&lt;&lt;</span><span class="string">"If you want to do another book, enter 1, else enter 0: "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+    cin<span class="operator"> &gt;&gt;</span> cont<span class="operator">;</span><span class="comment"> // if cont ==true, continue, else break
+</span><span class="operator">    }</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"*************************************************************"</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"All books entered, your final total is $"</span><span class="operator">&lt;&lt;</span>g<span class="operator">.</span>finaltot<span class="operator">&lt;&lt;</span><span class="string">"."</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"*************************************************************"</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span><span class="flow">
+  return</span><span class="int"> 0</span><span class="operator">;
+}</span><span class="comment">
+
+// gather the input from user
+// clear cin if user enters wrong type
+// and ask user to re-enter value
+// calculate total based on user input
+</span><span class="type">void</span> gather<span class="operator">() {</span>
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "Please enter a book code: "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>book<span class="operator">;</span>
+
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "What is price of book? "</span><span class="operator">&lt;&lt;</span> endl<span class="operator">;</span>
+  cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>price<span class="operator">;</span><span class="flow">
+  if</span><span class="operator">(</span>std<span class="operator">::</span>cin<span class="operator">.</span>fail<span class="operator">()){</span>
+    cerr<span class="operator"> &lt;&lt;</span><span class="string"> "Please enter floating point numbers only."</span><span class="operator"> &lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator">.</span>clear<span class="operator">();</span>
+    cin<span class="operator">.</span>ignore<span class="operator">(</span><span class="int">10000</span><span class="operator">,</span><span class="char">'\n'</span><span class="operator">);</span>
+    cout<span class="operator"> &lt;&lt;</span><span class="string"> "What is price of book? "</span><span class="operator">&lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>price<span class="operator">;
+  }</span>
+
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "What is expected enrollment? "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>enrollment<span class="operator">;</span><span class="flow">
+  if</span><span class="operator">(</span>std<span class="operator">::</span>cin<span class="operator">.</span>fail<span class="operator">()){</span>
+    cerr<span class="operator"> &lt;&lt;</span><span class="string"> "Please enter integers only."</span><span class="operator"> &lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator">.</span>clear<span class="operator">();</span>
+    cin<span class="operator">.</span>ignore<span class="operator">(</span><span class="int">10000</span><span class="operator">,</span><span class="char">'\n'</span><span class="operator">);</span>
+    cout<span class="operator"> &lt;&lt;</span><span class="string"> "What is expected enrollment? "</span><span class="operator">&lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>enrollment<span class="operator">;
+  }</span>
+
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "How many books in hand? "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>hand<span class="operator">;</span><span class="flow">
+  if</span><span class="operator">(</span>std<span class="operator">::</span>cin<span class="operator">.</span>fail<span class="operator">()){</span>
+    cerr<span class="operator"> &lt;&lt;</span><span class="string"> "Please enter integers only."</span><span class="operator"> &lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator">.</span>clear<span class="operator">();</span>
+    cin<span class="operator">.</span>ignore<span class="operator">(</span><span class="int">10000</span><span class="operator">,</span><span class="char">'\n'</span><span class="operator">);</span>
+    cout<span class="operator"> &lt;&lt;</span><span class="string"> "How many books in hand? "</span><span class="operator">&lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>hand<span class="operator">;
+  }</span>
+
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "If book is required, please enter 1, else enter 0: "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>req<span class="operator">;</span><span class="flow">
+  if</span><span class="operator">(</span>std<span class="operator">::</span>cin<span class="operator">.</span>fail<span class="operator">()){</span>
+    cerr<span class="operator"> &lt;&lt;</span><span class="string"> "Please enter 1 or 0 only."</span><span class="operator"> &lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator">.</span>clear<span class="operator">();</span>
+    cin<span class="operator">.</span>ignore<span class="operator">(</span><span class="int">10000</span><span class="operator">,</span><span class="char">'\n'</span><span class="operator">);</span>
+    cout<span class="operator"> &lt;&lt;</span><span class="string"> "If book is required, please enter 1, else enter 0: "</span><span class="operator">&lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>req<span class="operator">;
+  }</span>
+
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "If book has never been used before, please enter 1, else enter 0: "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>used<span class="operator">;</span><span class="flow">
+  if</span><span class="operator">(</span>std<span class="operator">::</span>cin<span class="operator">.</span>fail<span class="operator">()){</span>
+    cerr<span class="operator"> &lt;&lt;</span><span class="string"> "Please enter 1 or 0 only."</span><span class="operator"> &lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator">.</span>clear<span class="operator">();</span>
+    cin<span class="operator">.</span>ignore<span class="operator">(</span><span class="int">10000</span><span class="operator">,</span><span class="char">'\n'</span><span class="operator">);</span>
+    cout<span class="operator"> &lt;&lt;</span><span class="string"> "If book is required, please enter 1, else enter 0: "</span><span class="operator">&lt;&lt;</span> endl<span class="operator">;</span>
+    cin<span class="operator"> &gt;&gt;</span> g<span class="operator">.</span>used<span class="operator">;
+  }
+  
+}</span><span class="comment">
+
+//print the result from user input and gather()
+//to screen in a pretty way
+</span><span class="type">void</span> printout<span class="operator">() {</span>
+
+  std<span class="operator">::</span>string reqstr<span class="operator">;</span>
+  std<span class="operator">::</span>string usedstr<span class="operator">;</span><span class="type">
+  float</span> frac<span class="operator">;</span><span class="type">
+  int</span> npurchase<span class="operator">;</span><span class="type">
+  float</span> total<span class="operator">;</span><span class="comment">
+
+  //create some strings based on user input
+</span>  g<span class="operator">.</span>req<span class="operator"> ==</span><span class="bool"> true</span><span class="operator"> ?</span> reqstr<span class="operator"> =</span><span class="string"> "is required"</span><span class="operator"> :</span> reqstr<span class="operator"> =</span><span class="string"> "is not required"</span><span class="operator">;</span>
+  g<span class="operator">.</span>used<span class="operator"> ==</span><span class="bool"> true</span><span class="operator"> ?</span> usedstr<span class="operator"> =</span><span class="string"> "has been used."</span><span class="operator"> :</span> usedstr<span class="operator"> =</span><span class="string"> "has not been used."</span><span class="operator">;</span>
+
+  cout<span class="operator">&lt;&lt;</span><span class="string">" "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"*************************************************************"</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"You supplied the following input: "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"Book ID:  "</span><span class="operator">&lt;&lt;</span>g<span class="operator">.</span>book<span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"Price:  $"</span><span class="operator">&lt;&lt;</span>g<span class="operator">.</span>price<span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"Inventory in hand:  "</span><span class="operator">&lt;&lt;</span>g<span class="operator">.</span>hand<span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"Expected Enrollment: "</span><span class="operator">&lt;&lt;</span>g<span class="operator">.</span>enrollment<span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator"> &lt;&lt;</span><span class="string"> "This book "</span><span class="operator"> &lt;&lt;</span> reqstr<span class="operator"> &lt;&lt;</span><span class="string"> " and "</span><span class="operator"> &lt;&lt;</span> usedstr<span class="operator"> &lt;&lt;</span> endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"*************************************************************"</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span><span class="comment">
+
+  //decide what percent of enrollees will likely buy book
+</span><span class="flow">  if</span><span class="operator"> (</span>g<span class="operator">.</span>req<span class="operator"> ==</span><span class="bool"> true</span><span class="operator">) {</span> g<span class="operator">.</span>used<span class="operator"> ==</span><span class="bool"> true</span><span class="operator"> ?</span> frac<span class="operator"> =</span><span class="float"> 0.9</span><span class="operator"> :</span> frac<span class="operator"> =</span><span class="float"> 0.65</span><span class="operator">; }</span><span class="flow">
+  if</span><span class="operator"> (</span>g<span class="operator">.</span>req<span class="operator"> ==</span><span class="bool"> false</span><span class="operator">) {</span> g<span class="operator">.</span>used<span class="operator"> ==</span><span class="bool"> true</span><span class="operator">  ?</span> frac<span class="operator"> =</span><span class="float"> 0.4</span><span class="operator"> :</span> frac<span class="operator"> =</span><span class="float"> 0.2</span><span class="operator">; }</span>
+  npurchase<span class="operator"> = (</span>g<span class="operator">.</span>enrollment<span class="operator"> *</span> frac<span class="operator">) -</span> g<span class="operator">.</span>hand<span class="operator">;</span><span class="comment">  //calculate number of books to purchase
+</span>  total<span class="operator"> =</span> g<span class="operator">.</span>price<span class="operator"> *</span> npurchase<span class="operator">;</span><span class="comment"> //calculate total cost for this book
+</span>  cout<span class="operator">&lt;&lt;</span><span class="string">"Need to purchase "</span><span class="operator">&lt;&lt;</span>npurchase<span class="operator">&lt;&lt;</span><span class="string">" books at a total cost of $"</span><span class="operator">&lt;&lt;</span>total<span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">"*************************************************************"</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  cout<span class="operator">&lt;&lt;</span><span class="string">" "</span><span class="operator">&lt;&lt;</span>endl<span class="operator">;</span>
+  g<span class="operator">.</span>finaltot<span class="operator"> +=</span> total<span class="operator">;</span><span class="comment"> //add current book total to overall total for this session
+</span><span class="operator">}</span>
+
+</pre>
+
+
+</body></html>

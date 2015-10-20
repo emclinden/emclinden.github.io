@@ -6,7 +6,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
   <head>
     <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
-    <title>babynames.pro (Documentation for ./)</title>
+    <title>babynames.pro</title>
 
     
     <link rel="stylesheet" type="text/css" media="all"
@@ -17,7 +17,7 @@
 
     <script type="text/javascript">
       function setTitle() {
-        parent.document.title="babynames.pro (Documentation for ./)";
+        parent.document.title="babynames.pro";
       }
     </script>
   </head>
@@ -69,40 +69,61 @@ end
       <body onload="setTitle();" id="root">
    <div class ="grey">
     <div class="content">
-      <code class="source"><a id="babynames:source"></a>pro babynames, files
+      <code class="source"><a id="getname_n:source"></a>pro getname_n, names, files
 
-  for j = 0,n_elements(files) - 1 do begin
-    <span class="comments">;;first we need to format the html file some, so we can easily</span>
-    <span class="comments">;;discern where our columns of interest are</span>
-     s = strsplit(files(j),'.',/extract)
-     y = strsplit(s(0),'y',/extract)
-     outfile1 = s(0)+'.tmp1'
-     outfile2 = s(0) + '.tmp2'
-     outfile3 = s(0) + '.tmp3'
+  s = strsplit(files,'_.y',/extract) <span class="comments">;; pull years from input file names</span>
+  ss = s.toarray()  <span class="comments">;; list to array</span>
+  outyears = long(ss(*,2)) <span class="comments">;; store years</span>
 
-     <span class="comments">;;spawn some sed commands to the shell to do the formatting</span>
-     cmd = "sed 's/&lt;tr align=" + '"right">&lt;td>//g' + "' " + files(j)+' > '+outfile1
-     spawn,cmd
-     cmd = "sed 's/&lt;\/td>&lt;td>/ /g' " + outfile1+' > '+outfile2
-     spawn,cmd
-     cmd = "sed 's/&lt;\/td>//g' " + outfile2 + ' > ' + outfile3
-     spawn,cmd
-
-     <span class="comments">;;now that the file is formatted, we can use readcol</span>
-     readcol,outfile3,f='(i,a,a)',rank,male,female,/silent
-     allnames = [female,male]
-     allranks = [rank,rank]
-     srt=sort(allnames)
-     openw,lun,'summary_'+s(0)+'.dat',/get_lun
-     <span class="comments">;;print the names and their ranks in alphabetical order</span>
-     for i = 0, n_elements(srt)-1 do printf,lun,f='(a,a)',allnames(srt(i)),allranks(srt(i))
-     close,lun
-     free_lun,lun
+  outrank = fltarr(n_elements(files),n_elements(names)) <span class="comments">;; to store rank</span>
+  for j = 0,n_elements(names)-1 do begin <span class="comments">;;loop over names</span>
+     for i = 0,n_elements(files)-1 do begin <span class="comments">;;loop over files</span>
+        readcol,files(i),f='(a,i)',n,rank,/silent
+        w = where(n eq names(j))
+        if n_elements(w) gt 1 then begin  <span class="comments">;;if name appears more than once</span>
+           r = where(rank(w) eq min(rank(w)))  <span class="comments">;;only keep result w/lowest rank</span>
+           outrank(i,j) = rank(w(r))
+           endif else begin
+           outrank(i,j)=rank(w(0))
+        endelse
+     endfor
   endfor
+
+  <span class="comments">;;now take the arrays created above and plot</span>
+  ploteps,'rank_year.eps',8,6 <span class="comments">;;call my ploteps module to save as eps file</span>
+  loadct,39,/silent
+  plot,[min(outyears)-2,max(outyears)+2],[min(outrank)-2,max(outrank)+2],/nodata,xtitle='Year',ytitle='Rank',color=0,$
+      background=255,xst=1
+  for i =0,n_elements(names)-1 do begin
+     plotsym,0,2,/fill,color=i*32
+     oplot,outyears,outrank(*,i),psym=-8,color=i*32
+     plotsym,0,2,color=0,thick=2
+     oplot,outyears,outrank(*,i),psym=8
+  endfor
+  plotsym,0,2,/fill
+  legend,names,color=findgen(n_elements(names))*32,textcolor=findgen(n_elements(names))*32,psym=8,/bottom,/left     
+  device,/close_file
+
 end
-</code>
+      </code>
     </div>
     </div>
   </body>
+    
+ <p class = "indent"><font color='blue'>what if i put some text here?</font></p>
+
+  <body onload="setTitle();" id="root">
+   <div class ="grey">
+    <div class="content">
+      <table class="center">
+	<tr>
+	  <td>
+	    <img src="img/rank_year.jpg" height="324" width="432">
+	  </td>
+	</tr>
+    </div>
+    </div>
+  </body>
+      
 </html>
     
