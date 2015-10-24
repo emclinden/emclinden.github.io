@@ -297,7 +297,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 270px;
+  right: 250px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -312,7 +312,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 170px;
+  right: 150px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -327,7 +327,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 115px;
+  right: 95px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -342,7 +342,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 450px;
+  right: 430px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -357,7 +357,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 25px;
+  right: 5px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
