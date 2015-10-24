@@ -88,6 +88,7 @@ h3 {
 
 h4 {
   font-size: 21px;
+  text-align: center;
 }
 
 h5 {
@@ -234,8 +235,7 @@ dl p {
 hr {
   height: 1px;
   margin-bottom: 5px;
-  border: none;
-  background: url('../images/bg_hr.png') repeat-x center;
+
 }
 
 table {
@@ -297,7 +297,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 300px;
+  right: 270px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -312,7 +312,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 180px;
+  right: 170px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -327,7 +327,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 125px;
+  right: 115px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -342,7 +342,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 390px;
+  right: 450px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
