@@ -22,7 +22,8 @@
     </script>
   </head>
 
-<p class = "indent"><font color='blue'>what if i put some text here?</font></p>
+<p class = "main"><font color='blue'>This is the IDL version of the simple
+html parsing code from Google's Python Class (https://developers.google.com/edu/python/). The initial exercise is shown in the first cell below - the exercise was to parse data from html files and either print the data to screen or direct it to output files. More specifically, each html file corresponded to a specific year and contained female and male names and their corresponding rank that year and the task was to pull the male and female names and their rank. After completing this simple example, I created an additional task for myself, shown and explained in cells below.</font></p>
 
 
   <body onload="setTitle();" id="root">
@@ -64,7 +65,7 @@ end
     </div>
   </body>
 
-    <p class = "indent"><font color='blue'>what if i put some text here?</font></p>
+    <p class="main"><font color='blue'>With the names and ranks now stored in summary files I created by calling babynames.pro above, I wanted to actually do something with this data. So I created the code seen in the cell below (and wrote it to file called getname_n.py). If you supply this code with a name or a series of names, it will find the rank of those names in whatever summary files you tell it to look through. Finally, it will plot the rank as function of the year for each name you supplied.</font></p>
 
       <body onload="setTitle();" id="root">
    <div class ="grey">
@@ -110,7 +111,9 @@ end
     </div>
   </body>
     
- <p class = "indent"><font color='blue'>what if i put some text here?</font></p>
+ <p class = "main"><font color='blue'>If you call babynames asking
+ for data on ['Elizabeth''Emily','Christopher'] you get the following
+ result: </font></p>
 
   <body onload="setTitle();" id="root">
    <div class ="grey">

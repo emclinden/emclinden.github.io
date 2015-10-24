@@ -1,9 +1,13 @@
 /* setup page */
-body { font-family: Helvetica, sans-serif; font-size: 12pt; margin: 0; padding: 0; }
+body { font-family: Helvetica, sans-serif; font-size: 12pt; margin: 0em; padding: 0px; }
 div.content { padding: 1em; }
 p { line-height: 1.4; }
-td p { padding-bottom: 0.5em; }
+td p { padding-bottom: 0.em; }
 img { border: 0; }
+p.main {
+    margin: 5em;
+    text-align: justify;
+}
 
 /* link styles */
 a { text-decoration: none; }
@@ -70,7 +74,7 @@ input, textarea { background: #F3F6ED; border: #E1D6C6 1px solid; padding: 2px 1
 input.text { background: #FFFFC0; }
 
 div.note { margin: 1em 2em 1em 2em; background: #EFEFEF; border: 1px #A0A0A0 dotted; padding: 0 1em 0 1em; }
-p.indent { margin-left: 2em; }
+.ind { margin-left: 5em; margin-right: 5em; }
 
 /* An attribute table is a vertical list of name-value pairs. */
 table.box {
@@ -115,8 +119,8 @@ div.box {
 .grey { 
     margin-left: 5em;
     margin-right: 5em;
-    margin-bottom: 2em;
-    margin-top: 2em;
+    margin-bottom: 1em;
+    margin-top: 1em;
 background-color: #e4e6e5; 
 }
 

@@ -42,6 +42,7 @@ ol, ul {
 table {
   border-collapse: collapse;
   border-spacing: 0;
+  text-align: center;
 }
 
 table.center {
@@ -239,23 +240,28 @@ hr {
 
 table {
   margin-bottom: 20px;
-  text-align: left;
+  text-align: center;
  }
 
 th {
   font-family: 'Lucida Grande', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  padding: 10px;
+  padding: 20px;
   background: #373737;
   color: #fff;
  }
 
 td {
-  padding: 10px;
+  padding: 2px;
  }
 
 form {
   background: #f2f2f2;
   padding: 20px;
+}
+
+sup {
+    vertical-align: super;
+    font-size: smaller;
 }
 
 /*******************************************************************************
@@ -291,7 +297,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 250px;
+  right: 300px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -306,7 +312,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 160px;
+  right: 180px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -321,7 +327,7 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 85px;
+  right: 125px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
@@ -336,11 +342,26 @@ Full-Width Styles
   display: block;
   position: absolute;
   top:0;
-  right: 370px;
+  right: 390px;
   z-index: 10;
   padding: 10px 50px 10px 10px;
   color: #fff;
   background: #00b159;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
+  border-bottom-left-radius: 2px;
+  border-bottom-right-radius: 2px;
+}
+
+#purple_button {
+  display: block;
+  position: absolute;
+  top:0;
+  right: 25px;
+  z-index: 10;
+  padding: 10px 50px 10px 10px;
+  color: #fff;
+  background: #a73ae7;
   font-weight: 700;
   box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
@@ -439,14 +460,23 @@ Full-Width Styles
   background: #f2f2f2;
   border-top: 1px solid #111;
   border-bottom: 1px solid #111;
+  text-align: center;
 }
 
 #main_content {
   padding-top: 40px;
+  width: 90%;
 }
 
 #footer_wrap {
   background: #212121;
+}
+
+#twocol {
+    -webkit-column-count: 2; /* Chrome, Safari, Opera */
+    -moz-column-count: 2; /* Firefox */
+    column-count: 2;
+ width: 20%;
 }
 
 
@@ -502,5 +532,6 @@ Small Device Styles
     max-width: 480px;
     font-size: 11px;
   }
+
 
 }
