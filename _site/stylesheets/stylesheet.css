@@ -299,12 +299,8 @@ Full-Width Styles
 }
 
 #red_button {
-  display: block;
-  position: absolute;
+  display: inline;
   top:0;
-  right: 250px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
   color: #fff;
   background: #d11141;
   font-weight: 700;
@@ -314,12 +310,8 @@ Full-Width Styles
 }
 
 #blue_button {
-  display: block;
-  position: absolute;
+  display: inline;
   top:0;
-  right: 150px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
   color: #fff;
   background: #00aedb;
   font-weight: 700;
@@ -329,12 +321,8 @@ Full-Width Styles
 }
 
 #orange_button {
-  display: block;
-  position: absolute;
+  display: inline;
   top:0;
-  right: 95px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
   color: #fff;
   background: #f37735;
   font-weight: 700;
@@ -344,12 +332,8 @@ Full-Width Styles
 }
 
 #green_button {
-  display: block;
-  position: absolute;
+  display: inline;
   top:0;
-  right: 430px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
   color: #fff;
   background: #00b159;
   font-weight: 700;
@@ -359,12 +343,8 @@ Full-Width Styles
 }
 
 #purple_button {
-  display: block;
-  position: absolute;
+  display: inline;
   top:0;
-  right: 5px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
   color: #fff;
   background: #a73ae7;
   font-weight: 700;
