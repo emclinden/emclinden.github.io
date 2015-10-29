@@ -298,82 +298,80 @@ Full-Width Styles
   border-bottom-right-radius: 2px;
 }
 
-#red_button {
-  display: block;
-  position: absolute;
-  top:15px;
-  right: 155px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
+a.redbutton {
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+
+  text-decoration: none;
   color: #fff;
   background: #d11141;
+  padding: 10px 10px 10px 10px;
   font-weight: 700;
-  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
+
 }
 
-#blue_button {
-  display: block;
-  position: absolute;
-  top:15px;
-  right: 55px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
+a.bluebutton {
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+
+  text-decoration: none;
   color: #fff;
   background: #00aedb;
+  padding: 10px 10px 10px 10px;
   font-weight: 700;
-  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
+
 }
 
-#orange_button {
-  display: block;
-  position: absolute;
-  top:15px;
-  right: 0px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
+a.orangebutton {
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+
+  text-decoration: none;
   color: #fff;
   background: #f37735;
+  padding: 10px 10px 10px 10px;
   font-weight: 700;
-  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
+
 }
 
-#green_button {
-  display: inline;
-  position: absolute;
-  top:15px;
-  right: 335px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
+a.greenbutton {
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+
+  text-decoration: none;
   color: #fff;
   background: #00b159;
+  padding: 10px 10px 10px 10px;
   font-weight: 700;
-  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
+
 }
 
-#purple_button {
-  display: block;
-  position: absolute;
-  top:0;
-  right: 5px;
-  z-index: 10;
-  padding: 10px 50px 10px 10px;
+a.purplebutton {
+  -webkit-appearance: button;
+  -moz-appearance: button;
+  appearance: button;
+
+  text-decoration: none;
   color: #fff;
   background: #a73ae7;
+  padding: 10px 10px 10px 10px;
   font-weight: 700;
-  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
+
 }
-
-
 
 #header_wrap {
   background: #212121;
