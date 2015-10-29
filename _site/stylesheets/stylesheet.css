@@ -298,79 +298,58 @@ Full-Width Styles
   border-bottom-right-radius: 2px;
 }
 
-a.redbutton {
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-
-  text-decoration: none;
+#red_button {
+  padding: 10px 10px 10px 10px;
   color: #fff;
   background: #d11141;
-  padding: 10px 10px 10px 10px;
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
-
 }
 
-a.bluebutton {
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-
-  text-decoration: none;
+#blue_button {
+  padding: 10px 10px 10px 10px;
   color: #fff;
   background: #00aedb;
-  padding: 10px 10px 10px 10px;
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
-
 }
 
-a.orangebutton {
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-
-  text-decoration: none;
+#orange_button {
+  padding: 10px 10px 10px 10px;
   color: #fff;
   background: #f37735;
-  padding: 10px 10px 10px 10px;
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
-
 }
 
-a.greenbutton {
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-
-  text-decoration: none;
+#green_button {
+  padding: 10px 10px 10px 10px;
   color: #fff;
   background: #00b159;
-  padding: 10px 10px 10px 10px;
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
-
 }
 
-a.purplebutton {
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-
-  text-decoration: none;
+#purple_button {
+  padding: 10px 10px 10px 10px;
   color: #fff;
   background: #a73ae7;
-  padding: 10px 10px 10px 10px;
   font-weight: 700;
+  box-shadow: 0 0 10px rgba(0,0,0,.5);
   border-bottom-left-radius: 2px;
   border-bottom-right-radius: 2px;
+}
 
+#button_wrap {
+  background: #000;
 }
 
 #header_wrap {
@@ -381,6 +360,11 @@ a.purplebutton {
   background: -o-linear-gradient(top, #373737, #212121);
   background: linear-gradient(top, #373737, #212121);
 }
+
+#navigation {
+    float: right;
+}
+
 
 #header_wrap .inner {
   padding: 50px 10px 30px 10px;
