@@ -363,6 +363,8 @@ Full-Width Styles
 
 #navigation {
     float: right;
+    padding: 0px 0px 0px 0px;
+    margin: 0px 0px 0px 0px;
 }
 
 
@@ -370,16 +372,19 @@ Full-Width Styles
   padding: 50px 10px 30px 10px;
 }
 
+#project {
+      margin: 0px 0px 0px 15px;
+}
+
 #project_title {
-  margin: 15px;
   color: #fff;
-  font-size: 42px;
+  font-size: 40px;
   font-weight: 700;
   text-shadow: #111 0px 0px 10px;
 }
 
 #my_tag {
-  margin: 15px 15px 0px 15px;
+  margin: 15px 15px 0px 0px;
   color: #fff;
   font-size: 24px;
   font-weight: 700;
@@ -388,7 +393,7 @@ Full-Width Styles
 }
 
 #my_tag2 {
-  margin: -15px 15px 5px 15px;
+  margin: -15px 15px 0px 0px;
   color: #fff;
   font-size: 24px;
   font-weight: 700;
