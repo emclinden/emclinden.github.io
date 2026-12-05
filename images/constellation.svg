@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none">
+  <defs>
+    <style>
+      .edge { stroke: #8ab4ff; stroke-opacity: 0.22; stroke-width: 1; }
+      .node { fill: #dfe8ff; }
+      .twinkle { animation: twinkle 5s ease-in-out infinite alternate; }
+      .t2 { animation-delay: -1.6s; animation-duration: 6.5s; }
+      .t3 { animation-delay: -3.1s; animation-duration: 4.5s; }
+      @keyframes twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+    </style>
+  </defs>
+
+  <g class="edge">
+    <line x1="30"  y1="160" x2="105" y2="100"/>
+    <line x1="30"  y1="160" x2="115" y2="205"/>
+    <line x1="105" y1="100" x2="195" y2="140"/>
+    <line x1="115" y1="205" x2="195" y2="140"/>
+    <line x1="105" y1="100" x2="180" y2="35"/>
+    <line x1="195" y1="140" x2="265" y2="75"/>
+    <line x1="195" y1="140" x2="285" y2="200"/>
+    <line x1="265" y1="75"  x2="335" y2="130"/>
+    <line x1="285" y1="200" x2="335" y2="130"/>
+  </g>
+
+  <circle class="node twinkle"    cx="30"  cy="160" r="2"/>
+  <circle class="node twinkle t2" cx="105" cy="100" r="2.5"/>
+  <circle class="node"            cx="115" cy="205" r="1.8"/>
+  <circle class="node twinkle t3" cx="180" cy="35"  r="1.6"/>
+  <circle class="node twinkle t3" cx="195" cy="140" r="2.8"/>
+  <circle class="node"            cx="265" cy="75"  r="2.2"/>
+  <circle class="node twinkle t2" cx="285" cy="200" r="2"/>
+  <circle class="node twinkle"    cx="335" cy="130" r="2.6"/>
+</svg>
