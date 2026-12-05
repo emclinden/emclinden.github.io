@@ -1,217 +1,186 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
   <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="description" content="Emily McLinden : This is my tagline">
-    <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
-    <title>Emily McLinden</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Emily McLinden, Ph.D. : Demos and Visualization">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+    <link rel="stylesheet" type="text/css" href="stylesheets/site.css">
+    <title>Demos + Visualization &middot; Emily McLinden</title>
   </head>
 
 <body>
-    <!-- HEADER -->
-<div id="navigation">
-  <a id="green_button" href="http://emclinden.github.io/">Home</a>
-  <a id="red_button" href="demos.html">Demos + Visualization</a>
-  <a id="blue_button" href="https://scholar.google.com/citations?user=055VDEkAAAAJ&hl=en"">Publications</a>
-  <a id="orange_button" href="cv.pdf">CV</a>
-</div>
+  <div class="starfield" aria-hidden="true"></div>
 
-<div style="clear:both"></div>
+  <div class="viewport">
+  <div class="page">
+    <nav class="nav">
+      <a class="nav-brand" href="http://emclinden.github.io/">EM</a>
+      <div class="nav-links">
+        <a href="http://emclinden.github.io/">Home</a>
+        <a href="demos.html" aria-current="page">Demos + Visualization</a>
+        <a href="https://scholar.google.com/citations?user=055VDEkAAAAJ&hl=en">Publications</a>
+        <a href="cv.pdf">CV</a>
+      </div>
+    </nav>
 
-<div id="header_wrap" class="outer">
-  <header class="outer">
-<div id="project">
-  <h1 id="project_title">Emily McLinden Ph.D.</h1>
-  <h2 id="my_tag">Research Associate</h2>
-  <h2 id="my_tag2">University of Texas at Austin - Department
-    of Astronomy</h2>
-</div>
-</header>
-</div>
-    <!-- MAIN CONTENT -->
-     <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-       <hr>
-      <h2 style="margin: -10px;"> Visualization </h2>
-      A selection of visualization products I have produced for a wide
-     variety of projects.
-       <hr>
-       <table class="center" style>
-	 <tr>
-	   <td>
-	     <a href="img/to.jpg"><img src="img/to.jpg" height="275"
-     width="500"></a>
-	    <p> Starting with a set of 83,546 stars, each
-     having five data points, I used &Chi;<sup>2</sup><br> minimization to  assign each
-     star a best fit model from 131 possible models.<br> This histogram 
-     reflects the distribution of those best fit models.</p>
-	   </td>
-	   <td>
-	     <a href="img/fu.jpg"><img src="img/fu.jpg" height="275"
-     width="366"></a>
-	     <p>Another histogram example, showing how
-     far away a <br>particular type of star is likely to be.</p>
-	   </td>
-	 </tr>
-	 <table>
-	   
-    
+    <header class="hero compact">
+      <div class="orbit" aria-hidden="true"></div>
+      <span class="eyebrow">Emily McLinden, Ph.D.</span>
+      <h1>Demos + Visualization</h1>
+      <p class="role">Software Engineer and Data Scientist</p>
+    </header>
 
+    <main>
+      <section class="section">
+        <div class="section-header">
+          <h2>Visualization</h2>
+          <p>A selection of visualization products I have produced for a wide variety of projects.</p>
+        </div>
 
-<figure>
-	    <a href="img/28514.jpg"><img src="img/28514.jpg"
-	height="288" width="433"></a>
-	    <a href="img/40844.jpg"><img src="img/40844.jpg"
-	    height="288" width="433"></a>
-	   
-	 <figcaption style="padding: 20px;"> After finding the best fit characteristics of a
-	particular galaxy, chosen  from a grid of 1 million+
-	possible combinations, I explored the quality  of those
-	fits with Monte Carlo simulations. The pink diamonds shows
-	the best fit models for two sets of characteristics of interest. The
-	contour/density plots in shades of orange shows the density of best fit models recovered
-	during 1,000 Monte Carlo simulations.  The pink curve encloses
-	68% of the models.  The yellow curve encloses 95% of the
-	    models.
-	   </figcaption>
-	   </figure>
+        <div class="gallery two">
+          <figure class="figure">
+            <a href="img/to.jpg"><img src="img/to.jpg" alt="Histogram of best fit models" width="1080" height="648"></a>
+            <figcaption>
+              Starting with a set of 83,546 stars, each having five data points, I used
+              &Chi;<sup>2</sup> minimization to assign each star a best fit model from 131
+              possible models. This histogram reflects the distribution of those best fit models.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="img/fu.jpg"><img src="img/fu.jpg" alt="Histogram of stellar distances" width="648" height="432"></a>
+            <figcaption>
+              Another histogram example, showing how far away a particular type of star is likely to be.
+            </figcaption>
+          </figure>
+        </div>
 
+        <figure class="figure gallery">
+          <div class="images">
+            <a href="img/28514.jpg"><img src="img/28514.jpg" alt="Monte Carlo fit quality, first set" width="648" height="432"></a>
+            <a href="img/40844.jpg"><img src="img/40844.jpg" alt="Monte Carlo fit quality, second set" width="648" height="432"></a>
+          </div>
+          <figcaption>
+            After finding the best fit characteristics of a particular galaxy, chosen from a grid
+            of 1 million+ possible combinations, I explored the quality of those fits with Monte
+            Carlo simulations. The pink diamonds show the best fit models for two sets of
+            characteristics of interest. The contour/density plots in shades of orange show the
+            density of best fit models recovered during 1,000 Monte Carlo simulations. The pink
+            curve encloses 68% of the models. The yellow curve encloses 95% of the models.
+          </figcaption>
+        </figure>
 
-	<table class="center">
-	  <tr>
-	    <td>
-	    <a href="img/f3.jpg"><img src="img/f3.jpg" height="300"
-	  width="300"></a>
-	      <p>Fitting features in a galaxy spectrum (black) with <br> two
-	  asymmetric Gaussians (blue and red). The <br>fitting had to be
-	  smart enough so that the para-<br>meters of the red and blue
-	  curves agreed <br>with one
-	  another where they meet. </p>
-	  </td>
-	  <td>
-	    <a href="img/f19.jpg"><img src="img/f19.jpg" height="288"
-	  width="433"></a>
-	    <p>This plot was to determine what relation galaxies
-	  showed between <br>their mass and ages.  The plot became more
-	  illustrative when adding<br> a third parameter, which was
-	  introduced by color coding each data <br> point. With color
-	  coding it becomes clear that the 'yellow' objects <br>are (almost)
-	  exclusively in the low mass - young age portion of the<br>
-	  figure, where the green and orange points are spread along
-	  the <br>entire trend.</p>
-	  </td>
-	</tr>
-	</table>
-	
-	<figure>
-	    <a href="img/fourresp_sep.jpg"><img src="img/fourresp_sep.jpg" height="230" width="300"></a>
-	    <a href="img/variance_range_four_sep.jpg"><img src="img/variance_range_four_sep.jpg" height="230" width="300"></a>
-	    <a href="img/variance_range_four.jpg"><img src="img/variance_range_four.jpg" height="230" width="300"></a>
-	<figcaption style="padding: 20px;">These three figures explore
-	    how well we can calibrate our spectral data as a function
-	    of wavelength and how big the spread in results is if you
-	    look at all models within 1-sigma of the best-fit result.
-	    The left and center figures look at results for four stars
-	    separately, the figure at right combines the results from
-	    all four stars.</figcaption>
-	</figure>
+        <div class="gallery two">
+          <figure class="figure">
+            <a href="img/f3.jpg"><img src="img/f3.jpg" alt="Galaxy spectrum fit with two asymmetric Gaussians" width="432" height="432"></a>
+            <figcaption>
+              Fitting features in a galaxy spectrum (black) with two asymmetric Gaussians (blue
+              and red). The fitting had to be smart enough so that the parameters of the red and
+              blue curves agreed with one another where they meet.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="img/f19.jpg"><img src="img/f19.jpg" alt="Galaxy mass versus age, color coded" width="648" height="432"></a>
+            <figcaption>
+              This plot was to determine what relation galaxies showed between their mass and
+              ages. The plot became more illustrative when adding a third parameter, which was
+              introduced by color coding each data point. With color coding it becomes clear that
+              the 'yellow' objects are (almost) exclusively in the low mass - young age portion of
+              the figure, where the green and orange points are spread along the entire trend.
+            </figcaption>
+          </figure>
+        </div>
 
-      <figure>
-	    <a href="img/sparse_ocdflow.jpg"><img src="img/sparse_ocdflow.jpg" height="285" width="350"></a>
-	    <a href="img/calib_flow.jpg"><img src="img/calib_flow.jpg"
-	    height="285" width="350"></a>
-      	 <figcaption style="padding: 20px;">Two flowcharts I have
-	    created. At left is a flowchart meant to  map out
-	    hand-offs between various software modules.  The chart at right
-	    maps out the very complicated process of flux calibrating
-	    data for our experiment.  The chart helps me make sure I
-	    am not missing any steps and helps relay the details to
-	    the larger team.
-	   </figcaption>
-</figure>	
-     </section>
-    </div>
-    
-    <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-      <hr>
-      <h2 style="margin: -10px;"> Demos </h2>
-      A selection of simples demos to demonstrate my ability to
-      accomplish a task across a variety of languages.
-      <hr>
+        <figure class="figure gallery">
+          <div class="images">
+            <a href="img/fourresp_sep.jpg"><img src="img/fourresp_sep.jpg" alt="Calibration results for four stars separately" width="1280" height="709"></a>
+            <a href="img/variance_range_four_sep.jpg"><img src="img/variance_range_four_sep.jpg" alt="Calibration spread for four stars separately"></a>
+            <a href="img/variance_range_four.jpg"><img src="img/variance_range_four.jpg" alt="Calibration spread for all four stars combined"></a>
+          </div>
+          <figcaption>
+            These three figures explore how well we can calibrate our spectral data as a function
+            of wavelength and how big the spread in results is if you look at all models within
+            1-sigma of the best-fit result. The left and center figures look at results for four
+            stars separately, the figure at right combines the results from all four stars.
+          </figcaption>
+        </figure>
 
-      <h4 style="padding: 20px;">Parsing html file for
-    relevant data, sorting data, direct output to screen or file,
-    plotting result </h4>
+        <figure class="figure gallery">
+          <div class="images">
+            <a href="img/sparse_ocdflow.jpg"><img src="img/sparse_ocdflow.jpg" alt="Software module hand-off flowchart" width="1024" height="768"></a>
+            <a href="img/calib_flow.jpg"><img src="img/calib_flow.jpg" alt="Flux calibration flowchart" width="1280" height="1024"></a>
+          </div>
+          <figcaption>
+            Two flowcharts I have created. At left is a flowchart meant to map out hand-offs
+            between various software modules. The chart at right maps out the very complicated
+            process of flux calibrating data for our experiment. The chart helps me make sure I am
+            not missing any steps and helps relay the details to the larger team.
+          </figcaption>
+        </figure>
+      </section>
 
-    <p>For this demo I started with an exercise from <a
-    href="https://developers.google.com/edu/python/"> Google's Python
-    course</a>.  When I sit down with a problem it can be hard not to
-    just automatically code it in IDL since I know IDL inside and out.
-    But now I'm really getting the hang of not
-    thinking of how to do it in IDL first and then trying to script it like
-    that in Python - but rather learning to think in Python to harness
-    the tools and strengths of Python instead.  I then repeated the
-    exercise in IDL, just for comparison, finding that Python was the
-    much better choice (for handling variable number of input
-    parameters, for instance). Click on each image for more details. </p>
-      
-      <table class="center">
-	<tr>
-	  <td>
-	    <h3 style="text-align: center; color:#00b159">Python</h3>
-	    <a href="babynames.html"><img src="img/babynames.jpg" height="324" width="250"></a>
-	  </td>
-	  <td>
-	    <h3 style="text-align: center; color:#d11141">IDL</h3>
-	    <a href="babynames-code.html"><img src="img/babynamesidl.jpg" height="324" width="250"></a>
-	  </td>		
-	</tr>
-      </table>
-      
-      <hr>
+      <section class="section">
+        <div class="section-header">
+          <h2>Demos</h2>
+          <p>A selection of simple demos to demonstrate my ability to accomplish a task across a variety of languages.</p>
+        </div>
 
-    <h4 style="padding: 20px;">Interactive code to handle user
-      input, print useful info to screen</h4>
+        <div class="demo">
+          <h3>Parsing an HTML file for relevant data, sorting data, direct output to screen or file, plotting the result</h3>
+          <p>
+            For this demo I started with an exercise from
+            <a href="https://developers.google.com/edu/python/">Google's Python course</a>.
+            When I sit down with a problem it can be hard not to just automatically code it in IDL
+            since I know IDL inside and out. But now I'm really getting the hang of not thinking of
+            how to do it in IDL first and then trying to script it like that in Python - but rather
+            learning to think in Python to harness the tools and strengths of Python instead. I then
+            repeated the exercise in IDL, just for comparison, finding that Python was the much
+            better choice (for handling variable number of input parameters, for instance). Click
+            on each image for more details.
+          </p>
+          <div class="demo-links">
+            <a class="demo-link" href="babynames.html">
+              <span class="lang-python">Python</span>
+              <img src="img/babynames.jpg" alt="Python baby names demo" width="2550" height="3300">
+            </a>
+            <a class="demo-link" href="babynames-code.html">
+              <span class="lang-idl">IDL</span>
+              <img src="img/babynamesidl.jpg" alt="IDL baby names demo">
+            </a>
+          </div>
+        </div>
 
-      <p>For this demo I started with an exercise from <a
-    href="https://developers.google.com/edu/c++/?hl=en"> Google's C++
-    course</a>.  It has been fun to see my confidence and proficiency in C++ grow
-    lately - this was a simple exercise and easy to knock out quickly.  I
-    repeated the same exercise in Python just to practice.  Click on each image for more details.</p> 
-    
-      <table class="center">
-	<tr>
-	  <td>
-	    <h3 style="text-align: center; color:#00aedb">C++</h3>
-	    <a href="books-cpp.html"><img src="img/books-cpp.jpg" height="324" width="250"></a>
-	  </td>
-	  <td>
-	    <h3 style="text-align: center; color:#00b159">Python</h3>
-	    <a href="books-ipy.html"><img src="img/books-ipy.png" height="324" width="250"></a>
-	  </td>
-	</tr>
-      </table>	
-     </section>
-    </div>
+        <div class="demo">
+          <h3>Interactive code to handle user input, print useful info to screen</h3>
+          <p>
+            For this demo I started with an exercise from
+            <a href="https://developers.google.com/edu/c++/?hl=en">Google's C++ course</a>.
+            It has been fun to see my confidence and proficiency in C++ grow lately - this was a
+            simple exercise and easy to knock out quickly. I repeated the same exercise in Python
+            just to practice. Click on each image for more details.
+          </p>
+          <div class="demo-links">
+            <a class="demo-link" href="books-cpp.html">
+              <span class="lang-cpp">C++</span>
+              <img src="img/books-cpp.jpg" alt="C++ books demo" width="2550" height="3300">
+            </a>
+            <a class="demo-link" href="books-ipy.html">
+              <span class="lang-python">Python</span>
+              <img src="img/books-ipy.png" alt="Python books demo">
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
- 
-	
-	  
-
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-        <p>Published with <a href="https://pages.github.com">GitHub
-    Pages</a></p>
-            <p id="forkme_banner">
-    <a href="https://github.com/emclinden">Fork me on GitHub</a></p>
-      </footer>
-    </div>
-
-    
-
-  </body>
+    <footer class="footer">
+      <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
+      <p><a href="https://github.com/emclinden">github.com/emclinden</a></p>
+    </footer>
+  </div>
+  </div>
+</body>
 </html>

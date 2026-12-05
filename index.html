@@ -1,96 +1,93 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
   <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <meta name="description" content="Emily McLinden : This is my tagline">
-    <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Emily McLinden, Ph.D. : Software Engineer and Data Scientist">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+    <link rel="stylesheet" type="text/css" href="stylesheets/site.css">
     <title>Emily McLinden</title>
   </head>
 
 <body>
-    <!-- HEADER -->
-<div id="navigation">
-  <a id="green_button" href="http://emclinden.github.io/">Home</a>
-  <a id="red_button" href="demos.html">Demos + Visualization</a>
-  <a id="blue_button" href="https://scholar.google.com/citations?user=055VDEkAAAAJ&hl=en"">Publications</a>
-  <a id="orange_button" href="cv.pdf">CV</a>
-</div>
+  <div class="starfield" aria-hidden="true"></div>
 
-<div style="clear:both"></div>
-
-<div id="header_wrap" class="outer">
-  <header class="outer">
-<div id="project">
-  <h1 id="project_title">Emily McLinden Ph.D.</h1>
-  <h2 id="my_tag">Research Associate</h2>
-  <h2 id="my_tag2">University of Texas at Austin - Department
-    of Astronomy</h2>
-</div>
-</header>
-</div>
-
-    <!-- MAIN CONTENT -->
-<div id="main_content_wrap" class="outer">
-  <section id="main_content" class="inner">
-     
- I am an astrophysicist and Research Associate at the University of Texas at Austin.
-Astrophysics research is primarily wrangling large amounts of
-data, finding the relevant signal in that data, figuring out the best
-way to visualize your results,
-and gaining the diverse computing skills necessary to do so.
-In addition, during my tenure as a Postdoctoral Fellow
-and Research Associate at The University of Texas at Austin, I have 
-been invited to give multiple talks to important donors, based on my
-ability to explain complex concepts to a broad audience in an engaging
-manner. <br><br>
- I am eager to bring these diverse skills to bear on real world
-problems and data. 
-  <br><br>
-      <div>
-      <div id="red_box" >
-	<h6> I have experience in:</h6>
-      <ul>
-	<li>DATA REDUCTION</li>
-	<li> VIZUALIZATION</li>
-	<li> MONTE CARLO SIMULATIONS</li>
-	<li>BIG DATA HANDLING</li>
-	<li>SUPERCOMPUTERS</li>
-	<li>VERSION CONTROL</li>
-	<li>MODEL FITTING</li>
-	<li>SCIENCE COMMUNICATION</li>
-	<li>SOFTWARE TESTING</li>
-	</ul>
+  <div class="viewport">
+  <div class="page">
+    <nav class="nav">
+      <a class="nav-brand" href="http://emclinden.github.io/">EM</a>
+      <div class="nav-links">
+        <a href="http://emclinden.github.io/" aria-current="page">Home</a>
+        <a href="demos.html">Demos + Visualization</a>
+        <a href="https://scholar.google.com/citations?user=055VDEkAAAAJ&hl=en">Publications</a>
+        <a href="cv.pdf">CV</a>
       </div>
-      <div id="blue_box">
-	<h6> Using a variety of tools:</h6>
-	<ul>
-	  <li>IDL</li>
-	  <li>C++</li>
-	  <li>PYTHON</li>
-	  <li>GIT/SVN</li>
-	  <li>AWK/SED/SHELL SCRIPTING</li>
-	  <li>LATEX</li>
-	  <li>OCTAVE</li>
-	  <li>SQL</li>
-	  <li>HTML/CSS</li>
-	  </ul>
-      </div>
-      </div>
-  </section>
-</div>
+    </nav>
 
-    
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-        <p>Published with <a href="https://pages.github.com">GitHub
-    Pages</a></p>
-            <p id="forkme_banner">
-    <a href="https://github.com/emclinden">Fork me on GitHub</a></p>
-      </footer>
-    </div>
-     
-</body>   
+    <header class="hero">
+      <div class="orbit" aria-hidden="true"></div>
+      <span class="eyebrow">Hello, I'm</span>
+      <h1>Emily McLinden, Ph.D.</h1>
+      <p class="role">Software Engineer and Data Scientist</p>
+      <p class="affiliation">University of Texas at Austin &middot; Department of Astronomy</p>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p>
+          I am an astrophysicist and Research Associate at the University of Texas at Austin.
+          Astrophysics research is primarily wrangling large amounts of data, finding the
+          relevant signal in that data, figuring out the best way to visualize your results,
+          and gaining the diverse computing skills necessary to do so. In addition, during my
+          tenure as a Postdoctoral Fellow and Research Associate at The University of Texas at
+          Austin, I have been invited to give multiple talks to important donors, based on my
+          ability to explain complex concepts to a broad audience in an engaging manner.
+        </p>
+        <p>
+          I am eager to bring these diverse skills to bear on real world problems and data.
+        </p>
+      </section>
+
+      <section class="cards">
+        <div class="card">
+          <h2>Experience in</h2>
+          <ul class="tags">
+            <li>Data reduction</li>
+            <li>Visualization</li>
+            <li>Monte Carlo simulations</li>
+            <li>Big data handling</li>
+            <li>Supercomputers</li>
+            <li>Version control</li>
+            <li>Model fitting</li>
+            <li>Science communication</li>
+            <li>Software testing</li>
+          </ul>
+        </div>
+        <div class="card tools">
+          <h2>Using a variety of tools</h2>
+          <ul class="tags">
+            <li>IDL</li>
+            <li>C++</li>
+            <li>Python</li>
+            <li>Git/SVN</li>
+            <li>AWK/sed/shell scripting</li>
+            <li>LaTeX</li>
+            <li>Octave</li>
+            <li>SQL</li>
+            <li>HTML/CSS</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p>
+      <p><a href="https://github.com/emclinden">github.com/emclinden</a></p>
+    </footer>
+  </div>
+  </div>
+</body>
 </html>
